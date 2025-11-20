@@ -3,16 +3,16 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 import re
-import pickle
+import joblib
 import os
 from train_model import clean_text, train_model
 
 def predict(input_file, output_file):
     # Load model and vectorizer
     with open('./data/model.pkl', 'rb') as f:
-        model = pickle.load(f)
+        model = joblib.load(f)
     with open('./data/vectorizer.pkl', 'rb') as f:
-        vectorizer = pickle.load(f)
+        vectorizer = joblib.load(f)
     
     # Load input data
     df = pd.read_csv(input_file)
@@ -37,8 +37,8 @@ def main():
 
     parser.add_argument(
         '--input',
-        default='./data/input_tickets.csv',
-        help='Input CSV file (default: ./data/input_tickets.csv)'
+        default='./data/tickets.csv',
+        help='Input CSV file (default: ./data/tickets.csv)'
     )
 
     parser.add_argument(
